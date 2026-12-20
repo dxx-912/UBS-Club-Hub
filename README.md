@@ -13,9 +13,10 @@ writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/ad
 1. **Install**: `npm install` (Node 20+).
 2. **Create a Supabase project** at supabase.com.
 3. **Run the migrations**: in the Supabase SQL editor, paste and run each file in `supabase/migrations/` in order
-   (`0001_init.sql`, `0002_grants.sql`, `0003_pipeline.sql`, `0004_import.sql`, `0005_categories.sql`, then
-   `0006_meet_the_club.sql`). Without `0006` the site still runs, but saving or importing a `meet_the_club`
-   event fails with "invalid input value for enum event_type".
+   (`0001_init.sql`, `0002_grants.sql`, `0003_pipeline.sql`, `0004_import.sql`, `0005_categories.sql`,
+   `0006_meet_the_club.sql`, then `0007_business_fraternity.sql`). Run `0007` before `npm run seed`:
+   `data/clubs.csv` puts Delta Sigma Pi, Alpha Kappa Psi and Sigma Eta Pi in `business_fraternity`.
+   Without `0006` the site still runs, but saving or importing a `meet_the_club` event fails with "invalid input value for enum event_type".
    The site expects every migration: without `0004_import.sql` event pages fail with
    "column events.all_day does not exist".
    (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
