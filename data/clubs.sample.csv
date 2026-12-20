@@ -1,0 +1,6 @@
+name,slug,category,description,website_url,instagram_handle,linktree_url,application_form_url,application_questions,active
+Sample Consulting Club,sample-consulting-club,consulting,"Placeholder club for testing. Case workshops, pro bono projects and a fall and winter recruiting cycle.",https://example.com/consulting,,,https://example.com/consulting/apply,,true
+Sample Investment Society,sample-investment-society,finance,"Placeholder club for testing. Stock pitches, a student-run fund and technical training for finance recruiting.",https://example.com/investing,,https://example.com/investing/links,,,true
+Sample Product & Tech Club,sample-product-tech-club,tech,"Placeholder club for testing. Product management workshops, hackathon teams and tech career nights.",https://example.com/product,,,https://example.com/product/apply,,true
+Sample Marketing Collective,sample-marketing-collective,other,"Placeholder club for testing. Brand projects with real clients and a portfolio night every quarter.",https://example.com/marketing,,,,,true
+Sample Founders Network,sample-founders-network,other,"Placeholder club for testing. Startup speaker series, a pitch competition and founder office hours.",https://example.com/founders,,,,,true

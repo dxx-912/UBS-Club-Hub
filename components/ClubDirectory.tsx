@@ -1,0 +1,63 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { CATEGORY_LABELS, CLUB_CATEGORIES, type ClubCategory } from "@/lib/constants";
+import type { ClubWithDates } from "@/lib/data";
+import { ClubCard } from "./ClubCard";
+import { FilterChips } from "./FilterChips";
+import { SearchIcon } from "./icons";
+
+export function ClubDirectory({ clubs }: { clubs: ClubWithDates[] }) {
+  const [cats, setCats] = useState<ClubCategory[]>([]);
+  const [query, setQuery] = useState("");
+
+  // Only offer categories that have clubs in them.
+  const available = useMemo(
+    () => CLUB_CATEGORIES.filter((c) => clubs.some((club) => club.category === c)),
+    [clubs],
+  );
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return clubs.filter(
+      (c) =>
+        (cats.length === 0 || cats.includes(c.category)) &&
+        (!q || c.name.toLowerCase().includes(q) || (c.description ?? "").toLowerCase().includes(q)),
+    );
+  }, [clubs, cats, query]);
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3.5">
+        <label className="relative block">
+          <span className="sr-only">Search clubs</span>
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-stone-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name or focus"
+            className="input h-11 pl-10"
+          />
+        </label>
+        {available.length > 1 && (
+          <FilterChips label="Category" options={available} labels={CATEGORY_LABELS} selected={cats} onChange={setCats} />
+        )}
+      </div>
+
+      <p className="text-sm text-stone-600">
+        {shown.length} {shown.length === 1 ? "club" : "clubs"}
+      </p>
+
+      {shown.length > 0 ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {shown.map((club) => (
+            <ClubCard key={club.id} club={club} />
+          ))}
+        </div>
+      ) : (
+        <p className="card p-5 text-sm text-stone-600">No clubs match. Try a different search or category.</p>
+      )}
+    </div>
+  );
+}

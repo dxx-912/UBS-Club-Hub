@@ -1,0 +1,65 @@
+{
+  "_note": "What should be saved for consulting-club.html when today is 2026-12-19. The Fall 2025 session is past and gets dropped. Also the answer key for `npm run extraction:eval` (matched on type and LA date).",
+  "events": [
+    {
+      "type": "info_session",
+      "title": "Winter Info Session",
+      "starts_at": "2027-01-13T02:00:00.000Z",
+      "ends_at": "2027-01-13T03:30:00.000Z",
+      "location_or_link": "Bunche Hall 2209A",
+      "application_link": null,
+      "source_url": "https://bruinstrategy.org/recruitment",
+      "confidence": 0.95,
+      "evidence_text": "Tuesday, January 12, 6:00 – 7:30 PM in Bunche Hall 2209A",
+      "evidence_image_url": null
+    },
+    {
+      "type": "info_session",
+      "title": "Winter Info Session (Zoom)",
+      "starts_at": "2027-01-15T03:00:00.000Z",
+      "ends_at": null,
+      "location_or_link": "https://ucla.zoom.us/j/123456789",
+      "application_link": null,
+      "source_url": "https://bruinstrategy.org/recruitment",
+      "confidence": 0.93,
+      "evidence_text": "Thursday, January 14, 7:00 PM on Zoom",
+      "evidence_image_url": null
+    },
+    {
+      "type": "coffee_chat",
+      "title": "Coffee Chats",
+      "starts_at": "2027-01-13T20:00:00.000Z",
+      "ends_at": "2027-01-16T20:00:00.000Z",
+      "location_or_link": null,
+      "application_link": null,
+      "source_url": "https://bruinstrategy.org/recruitment",
+      "confidence": 0.7,
+      "evidence_text": "Sign up for a coffee chat with a member from Jan 13 to Jan 16. Email [email removed]",
+      "evidence_image_url": null
+    },
+    {
+      "type": "application_open",
+      "title": "Applications Open",
+      "starts_at": "2027-01-11T20:00:00.000Z",
+      "ends_at": null,
+      "location_or_link": null,
+      "application_link": "https://forms.gle/AbCdEf123",
+      "source_url": "https://bruinstrategy.org/recruitment",
+      "confidence": 0.85,
+      "evidence_text": "Applications open January 11",
+      "evidence_image_url": "https://bruinstrategy.org/uploads/winter-2027-recruitment-flyer.png"
+    },
+    {
+      "type": "deadline",
+      "title": "Application Deadline",
+      "starts_at": "2027-01-18T07:59:00.000Z",
+      "ends_at": null,
+      "location_or_link": null,
+      "application_link": "https://forms.gle/AbCdEf123",
+      "source_url": "https://bruinstrategy.org/recruitment",
+      "confidence": 0.96,
+      "evidence_text": "due Sunday, January 17 at 11:59 PM",
+      "evidence_image_url": null
+    }
+  ]
+}

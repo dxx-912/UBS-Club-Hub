@@ -1,0 +1,31 @@
+{
+  "_note": "Hand-written sample of what Claude returns for the text of google-form.html.",
+  "events": [
+    {
+      "type": "deadline",
+      "title": "Application Deadline",
+      "start_local": "2027-01-22T23:59",
+      "end_local": null,
+      "time_stated": true,
+      "location_or_link": null,
+      "application_link": "https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform",
+      "page": 1,
+      "image": null,
+      "evidence": "Applications for Winter 2027 are due Friday, January 22 at 11:59 PM.",
+      "confidence": 0.97
+    },
+    {
+      "type": "info_session",
+      "title": "Info Session",
+      "start_local": "2027-01-12T12:00",
+      "end_local": null,
+      "time_stated": false,
+      "location_or_link": null,
+      "application_link": null,
+      "page": 2,
+      "image": null,
+      "evidence": "Jan 12",
+      "confidence": 0.3
+    }
+  ]
+}

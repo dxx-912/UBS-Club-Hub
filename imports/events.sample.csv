@@ -1,0 +1,6 @@
+club_slug,type,title,starts_at,ends_at,location_or_link,application_link,source_url,confidence,notes
+bruin-value-investing,info_session,[Sample] Winter info session,2027-01-12 18:30,2027-01-12 20:00,Kerckhoff 152,,https://example.com/bvi/events,0.9,Valid timed row
+bruin-hedge-fund,deadline,[Sample] Application deadline,2027-01-22,,,https://example.com/bhf/apply,https://example.com/bhf/recruiting,0.85,Valid date-only deadline (all day)
+bruin-hedge-fund,deadline,[Sample] Apps due,2027-01-22 17:00,,,,https://example.com/bhf/recruiting,0.6,Duplicate of the row above (same club/type/day)
+not-a-real-club,coffee_chat,[Sample] Coffee chats,2027-01-14 12:00,,,,https://example.com,0.7,Invalid: unknown slug
+bruin-real-estate-association,info,[Sample] Info night,2027-01-15 19:00,,,,https://example.com/brea,0.8,Invalid: bad type

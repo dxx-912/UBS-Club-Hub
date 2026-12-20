@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand: a calm Bruin blue, with gold kept for urgency */
+  --color-brand-50: #eef5fb;
+  --color-brand-100: #d7e8f6;
+  --color-brand-200: #b0d0ec;
+  --color-brand-500: #3584c4;
+  --color-brand-600: #2774ae;
+  --color-brand-700: #1e5d8d;
+  --color-brand-800: #194b71;
+  --color-brand-900: #123754;
+
+  --color-gold-50: #fff9e6;
+  --color-gold-100: #fff0bf;
+  --color-gold-400: #f5c518;
+  --color-gold-600: #b88a00;
+  --color-gold-800: #6b5000;
+
+  --color-paper: #f7f6f2;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper text-stone-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-stone-200/80 bg-white;
+}
+@utility btn {
+  @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white hover:bg-brand-800;
+}
+@utility btn-secondary {
+  @apply btn border border-stone-300 bg-white text-stone-800 hover:bg-stone-50;
+}
+@utility btn-ghost {
+  @apply btn text-stone-700 hover:bg-stone-100;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+@utility input {
+  @apply block w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100 sm:text-sm;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-stone-800;
+}
+@utility chip {
+  @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors;
+}
+@utility chip-off {
+  @apply chip border-stone-300 bg-white text-stone-700 hover:border-stone-400;
+}
+@utility chip-on {
+  @apply chip border-brand-700 bg-brand-700 text-white;
+}
+@utility link {
+  @apply font-medium text-brand-700 underline-offset-2 hover:underline;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

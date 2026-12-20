@@ -1,0 +1,17 @@
+{
+  "_note": "Only the deadline is expected. The info session in the sample points at page 2, which doesn't exist, so validation drops it.",
+  "events": [
+    {
+      "type": "deadline",
+      "title": "Application Deadline",
+      "starts_at": "2027-01-23T07:59:00.000Z",
+      "ends_at": null,
+      "location_or_link": null,
+      "application_link": "https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform",
+      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSdExample/viewform",
+      "confidence": 0.97,
+      "evidence_text": "Applications for Winter 2027 are due Friday, January 22 at 11:59 PM.",
+      "evidence_image_url": null
+    }
+  ]
+}

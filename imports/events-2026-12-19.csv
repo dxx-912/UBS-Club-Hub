@@ -1,0 +1,2 @@
+club_slug,type,title,starts_at,ends_at,location_or_link,application_link,source_url,confidence,notes
+clean-consulting,deadline,Winter application deadline,2027-01-16 23:59,,,,https://cleanconsulting.org/for-students,0.5,Page says 'Applications close January16th at 11:59 PM' under 'WINTER APPLICATIONS ARE OPEN' but gives no year; assumed next occurrence (2027). Could be left over from Winter 2026. Apply button URL not readable from page text; check the page.

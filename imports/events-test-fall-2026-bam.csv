@@ -1,0 +1,5 @@
+"club_slug","type","title","starts_at","ends_at","location_or_link","application_link","source_url","confidence","notes"
+"bruin-asset-management","info_session","Fall info session","2026-10-01 18:30","","Franz Hall 1178","","https://www.bruinassetmanagement.com/join-us","0.7","TEST: Page gives no year; assumed fall 2026."
+"bruin-asset-management","deadline","Applications due","2026-10-01 23:59","","","https://docs.google.com/forms/d/e/1FAIpQLSebdEZMZhATmGl9QxMwoVNVfy-YkEGQSSVN6FtA47xznfyoIg/viewform?usp=header","https://www.bruinassetmanagement.com/join-us","0.7","TEST: Resume and short essay. Page gives no year; assumed fall 2026."
+"bruin-asset-management","coffee_chat","Coffee chats (invite only)","2026-10-04","","","","https://www.bruinassetmanagement.com/join-us","0.7","TEST: Group chats with 3 to 4 applicants. Page gives no year; assumed fall 2026."
+"bruin-asset-management","interview","Final interviews (invite only)","2026-10-08","2026-10-09","","","https://www.bruinassetmanagement.com/join-us","0.7","TEST: Page gives no year; assumed fall 2026."
