@@ -81,11 +81,11 @@ function BottomNavLinks({ pathname }: { pathname: string | null }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
+                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium transition-colors ${
                   active ? "text-brand-700" : "text-stone-500"
                 }`}
               >
-                <Icon width={22} height={22} strokeWidth={active ? 2.1 : 1.7} />
+                <Icon width={20} height={20} />
                 {item.label}
               </Link>
             </li>

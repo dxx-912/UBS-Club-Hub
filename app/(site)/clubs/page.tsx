@@ -9,9 +9,9 @@ export default async function ClubsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-1.5">
+      <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-medium sm:text-3xl">Clubs</h1>
-        <p className="text-stone-600">UCLA business clubs, what they focus on, and their next recruiting dates.</p>
+        <p className="text-stone-600">UCLA business clubs, what they focus on, and their next recruiting dates</p>
       </header>
       <ClubDirectory clubs={clubs} />
     </div>

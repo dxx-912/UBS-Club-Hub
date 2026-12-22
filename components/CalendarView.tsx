@@ -43,7 +43,7 @@ export function CalendarView({ events }: { events: PublicEvent[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-4">
         <FilterChips
           label="Event type"
           options={PUBLIC_EVENT_TYPES}
@@ -85,11 +85,11 @@ export function CalendarView({ events }: { events: PublicEvent[] }) {
               type="button"
               aria-pressed={view === v}
               onClick={() => replaceSearchParams({ view: v === "list" ? null : v })}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-sm font-medium ${
-                view === v ? "bg-brand-700 text-white" : "text-stone-600 hover:text-stone-900"
+              className={`inline-flex h-8 items-center gap-2 rounded-[10px] px-3 text-sm font-medium transition-colors ${
+                view === v ? "bg-stone-200/70 text-stone-900" : "text-stone-600 hover:text-stone-900"
               }`}
             >
-              {v === "list" ? <ListIcon width={15} height={15} /> : <GridIcon width={15} height={15} />}
+              {v === "list" ? <ListIcon width={16} height={16} /> : <GridIcon width={16} height={16} />}
               {v === "list" ? "List" : "Month"}
             </button>
           ))}
@@ -101,12 +101,12 @@ export function CalendarView({ events }: { events: PublicEvent[] }) {
           <DayGroupedList events={upcoming} todayKey={todayKey} />
         ) : (
           <p className="card p-5 text-sm text-stone-600">
-            {hasFilters ? "No upcoming dates match these filters." : "No upcoming dates yet."}
+            {hasFilters ? "No upcoming dates match these filters" : "No upcoming dates yet"}
           </p>
         )
       ) : (
         <>
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             <MonthGrid
               monthKey={monthKey}
               todayKey={todayKey}
@@ -135,7 +135,7 @@ export function CalendarView({ events }: { events: PublicEvent[] }) {
               <DayGroupedList events={selectedDay ? dayAgenda : monthAgenda} todayKey={todayKey} />
             ) : (
               <p className="card p-5 text-sm text-stone-600">
-                {selectedDay ? "Nothing on this day." : "Nothing this month."}
+                {selectedDay ? "Nothing on this day" : "Nothing this month"}
               </p>
             )}
           </section>

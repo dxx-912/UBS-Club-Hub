@@ -39,7 +39,7 @@ export function MonthGrid({ monthKey, todayKey, events, personal = [], selectedD
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between gap-2 border-b border-stone-100 px-3 py-2.5 sm:px-4">
+      <div className="flex items-center justify-between gap-2 border-b border-stone-100 px-3 py-3 sm:px-4">
         <h2 className="text-base font-medium sm:text-lg" aria-live="polite">
           {formatMonthKey(monthKey)}
         </h2>
@@ -68,7 +68,7 @@ export function MonthGrid({ monthKey, todayKey, events, personal = [], selectedD
         </div>
       </div>
 
-      <div className="grid grid-cols-7 border-b border-stone-100 bg-stone-50/60 text-center text-[11px] font-medium tracking-wide text-stone-500 sm:text-xs">
+      <div className="grid grid-cols-7 border-b border-stone-100 bg-stone-50/60 text-center text-[11px] font-medium text-stone-500 sm:text-xs">
         {WEEKDAYS.map((d) => (
           <div key={d} className="py-2">
             <span className="sm:hidden">{d[0]}</span>
@@ -97,17 +97,17 @@ export function MonthGrid({ monthKey, todayKey, events, personal = [], selectedD
                   aria-label={label}
                   aria-pressed={isSelected}
                   onClick={() => onSelectDay(isSelected ? null : day)}
-                  className={`flex min-h-14 flex-col items-stretch gap-1 border-r border-stone-100 p-1 text-left last:border-r-0 sm:min-h-24 sm:p-1.5 ${
+                  className={`flex min-h-14 flex-col items-stretch gap-1 border-r border-stone-100 p-1 text-left transition-colors last:border-r-0 sm:min-h-24 sm:p-2 ${
                     isSelected ? "bg-brand-50" : "hover:bg-stone-50"
                   } ${inMonth ? "" : "bg-stone-50/50"}`}
                 >
                   <span
-                    className={`mx-auto inline-flex size-6 items-center justify-center rounded-full text-xs sm:mx-0 sm:size-7 sm:text-sm ${
+                    className={`mx-auto inline-flex size-6 items-center justify-center rounded-full text-xs tabular-nums sm:mx-0 sm:size-7 sm:text-sm ${
                       isToday
-                        ? "bg-brand-700 font-semibold text-white"
+                        ? "bg-brand-700 font-medium text-white"
                         : inMonth
                           ? "text-stone-800"
-                          : "text-stone-400"
+                          : "text-stone-500"
                     }`}
                   >
                     {Number(day.slice(8))}

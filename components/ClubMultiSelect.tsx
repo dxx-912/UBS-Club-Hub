@@ -57,7 +57,7 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
         : `${selected.length} clubs selected`;
 
   return (
-    <div ref={rootRef} className="relative flex flex-col gap-2.5">
+    <div ref={rootRef} className="relative flex flex-col gap-3">
       <button
         type="button"
         aria-haspopup="listbox"
@@ -73,10 +73,10 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
       {open && (
         <div
           id={panelId}
-          className="absolute inset-x-0 top-full z-30 mt-1.5 flex max-h-[min(26rem,70vh)] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-lg shadow-stone-900/10"
+          className="absolute inset-x-0 top-full z-30 mt-2 flex max-h-[min(26rem,70vh)] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-lg shadow-stone-900/10"
         >
           <div className="flex items-center gap-2 border-b border-stone-100 px-3">
-            <SearchIcon className="shrink-0 text-stone-400" />
+            <SearchIcon className="shrink-0 text-stone-500" />
             <input
               ref={searchRef}
               type="search"
@@ -84,10 +84,10 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search clubs"
               aria-label="Search clubs"
-              className="h-11 w-full bg-transparent text-base outline-none placeholder:text-stone-400 sm:text-sm"
+              className="h-11 w-full bg-transparent text-base outline-none placeholder:text-stone-500 sm:text-sm"
             />
           </div>
-          <ul role="listbox" aria-multiselectable="true" aria-label="Clubs" className="flex-1 overflow-y-auto p-1.5">
+          <ul role="listbox" aria-multiselectable="true" aria-label="Clubs" className="flex-1 overflow-y-auto p-2">
             {filtered.map((club) => {
               const checked = selectedSet.has(club.slug);
               return (
@@ -95,14 +95,14 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => toggle(club.slug)}
-                    className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left hover:bg-stone-50"
+                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-stone-50"
                   >
                     <span
                       className={`flex size-5 shrink-0 items-center justify-center rounded-md border ${
                         checked ? "border-brand-700 bg-brand-700 text-white" : "border-stone-300 bg-white"
                       }`}
                     >
-                      {checked && <CheckIcon width={14} height={14} strokeWidth={2.5} />}
+                      {checked && <CheckIcon width={16} height={16} />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-stone-900">{club.name}</span>
@@ -113,7 +113,7 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
               );
             })}
             {filtered.length === 0 && (
-              <li className="px-3 py-6 text-center text-sm text-stone-500">No clubs match “{query}”.</li>
+              <li className="px-3 py-6 text-center text-sm text-stone-500">No clubs match “{query}”</li>
             )}
           </ul>
           <div className="flex items-center justify-between gap-2 border-t border-stone-100 p-2">
@@ -133,7 +133,7 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
       )}
 
       {selected.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Selected clubs">
+        <ul className="flex flex-wrap gap-2" aria-label="Selected clubs">
           {selected.map((slug) => {
             const club = bySlug.get(slug);
             if (!club) return null;
@@ -142,11 +142,11 @@ export function ClubMultiSelect({ clubs, selected, onChange }: Props) {
                 <button
                   type="button"
                   onClick={() => toggle(slug)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 pr-2 pl-3 text-sm text-brand-800 hover:bg-brand-100"
+                  className="inline-flex h-8 items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 pr-2 pl-3 text-sm text-brand-800 transition-colors hover:bg-brand-100"
                   aria-label={`Remove ${club.name}`}
                 >
                   {club.name}
-                  <CloseIcon width={14} height={14} />
+                  <CloseIcon width={16} height={16} />
                 </button>
               </li>
             );

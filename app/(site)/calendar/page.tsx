@@ -11,9 +11,9 @@ export default async function CalendarPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-1.5">
+      <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-medium sm:text-3xl">All dates</h1>
-        <p className="text-stone-600">Every club&apos;s recruiting dates. Filter by type of event or kind of club.</p>
+        <p className="text-stone-600">Every club&rsquo;s recruiting dates. Filter by type of event or kind of club.</p>
       </header>
       <Suspense fallback={<CalendarSkeleton />}>
         <CalendarView events={events} />

@@ -26,7 +26,7 @@ type Props = {
   today?: boolean;
 };
 
-const ICON = { width: 16, height: 16, className: "shrink-0 text-stone-400" };
+const ICON = { width: 16, height: 16, className: "shrink-0 text-stone-500" };
 
 export function EventCard({ event, showClub = true, highlight = false, today = false }: Props) {
   const isDeadline = event.type === "deadline";
@@ -91,7 +91,7 @@ export function EventCard({ event, showClub = true, highlight = false, today = f
               href={event.application_link}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary h-9 shrink-0 self-start px-3.5"
+              className="btn-secondary h-9 shrink-0 self-start px-4"
             >
               Open application <ArrowRightIcon width={16} height={16} />
             </a>
@@ -105,7 +105,7 @@ export function EventCard({ event, showClub = true, highlight = false, today = f
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 transition-colors hover:text-brand-700"
           >
-            Source: {hostOf(event.source_url)} <ExternalIcon width={12} height={12} />
+            Source: {hostOf(event.source_url)} <ExternalIcon width={14} height={14} />
           </a>
           <span>Last checked {formatShortDate(event.last_checked_at)}</span>
         </footer>

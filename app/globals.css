@@ -20,6 +20,18 @@
   --color-gold-800: #6b5000;
 
   --color-paper: #f7f6f2;
+
+  /* Event types: small marks only, toned to sit next to the blue and paper */
+  --color-type-info: #3a7fb8;
+  --color-type-open: #7a68b0;
+  --color-type-close: #c2474c;
+  --color-type-meet: #3f8f68;
+  --color-type-coffee: #2f8588;
+  --color-type-interview: #b57d22;
+  --color-type-other: #8a847c;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -53,19 +65,23 @@
   @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
 }
 @utility input {
-  @apply block w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100 sm:text-sm;
+  @apply block w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 placeholder:text-stone-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100 sm:text-sm;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-stone-800;
 }
 @utility chip {
-  @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors;
+  @apply inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border px-3 text-sm transition-colors;
 }
 @utility chip-off {
   @apply chip border-stone-300 bg-white text-stone-700 hover:border-stone-400;
 }
 @utility chip-on {
   @apply chip border-brand-700 bg-brand-700 text-white;
+}
+/* "All" is the resting state, so it stays neutral and blue marks a real filter. */
+@utility chip-all {
+  @apply chip border-stone-300 bg-stone-200/70 text-stone-900;
 }
 @utility link {
   @apply font-medium text-brand-700 underline-offset-2 hover:underline;

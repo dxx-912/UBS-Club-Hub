@@ -87,7 +87,7 @@ export function MyCalendarView({ clubs, events }: { clubs: ClubSummary[]; events
     <div className="flex flex-col gap-5">
       <ClubMultiSelect clubs={clubs} selected={selected} onChange={update} />
 
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         <MonthGrid
           monthKey={monthKey}
           todayKey={todayKey}
@@ -121,23 +121,23 @@ export function MyCalendarView({ clubs, events }: { clubs: ClubSummary[]; events
 
         {deleteFailed && (
           <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200 ring-inset" role="alert">
-            Your browser didn&apos;t let us delete that. Try again, or check that saving isn&apos;t blocked.
+            Your browser didn&rsquo;t let us delete that. Try again, or check that saving isn&rsquo;t blocked.
           </p>
         )}
 
         {nothingAtAll ? (
           <p className="card p-5 text-sm text-stone-600">
-            Pick the clubs you&apos;re interested in and their info sessions, meet-the-club nights and application
+            Pick the clubs you&rsquo;re interested in and their info sessions, meet-the-club nights and application
             dates will fill the calendar. Your picks are saved on this device, and the page link keeps them too, so
-            you can bookmark or share it. Invited to a coffee chat or interview? Add it from the club&apos;s card on
+            you can bookmark or share it. Invited to a coffee chat or interview? Add it from the club&rsquo;s card on
             the Clubs page.
           </p>
         ) : agenda.length === 0 && personalAgenda.length === 0 ? (
           <p className="card p-5 text-sm text-stone-600">
             {selectedDay
-              ? "Nothing on this day for your clubs."
+              ? "Nothing on this day for your clubs"
               : isPastMonth
-                ? "Nothing this month for your clubs."
+                ? "Nothing this month for your clubs"
                 : "Nothing else this month for your clubs. Try the next month."}
           </p>
         ) : (
@@ -150,7 +150,7 @@ export function MyCalendarView({ clubs, events }: { clubs: ClubSummary[]; events
           />
         )}
         {selected.length === 0 && personal.length > 0 && (
-          <p className="text-sm text-stone-500">Pick clubs above to add their public dates too.</p>
+          <p className="text-sm text-stone-500">Pick clubs above to add their public dates too</p>
         )}
       </section>
 

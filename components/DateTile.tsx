@@ -12,16 +12,16 @@ const TONES: Record<Tone, { box: string; month: string }> = {
  * A desk calendar page: the month above a large day number, in LA time.
  * Decorative: the event's full date is always in the text next to it.
  */
-export function DateTile({ value, tone = "default" }: { value: string; tone?: Tone }) {
+export function DateTile({ value, tone = "default", small = false }: { value: string; tone?: Tone; small?: boolean }) {
   const { month, day } = laMonthDay(value);
   const t = TONES[tone];
   return (
     <div
       aria-hidden="true"
-      className={`flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-lg border ${t.box}`}
+      className={`flex shrink-0 flex-col items-center justify-center rounded-lg border ${small ? "h-10 w-10" : "h-14 w-12"} ${t.box}`}
     >
-      <span className={`text-xs leading-4 font-medium ${t.month}`}>{month}</span>
-      <span className="text-xl leading-6 font-medium tabular-nums">{day}</span>
+      <span className={`font-medium ${small ? "text-[11px] leading-3" : "text-xs leading-4"} ${t.month}`}>{month}</span>
+      <span className={`font-medium tabular-nums ${small ? "text-base leading-5" : "text-xl leading-6"}`}>{day}</span>
     </div>
   );
 }

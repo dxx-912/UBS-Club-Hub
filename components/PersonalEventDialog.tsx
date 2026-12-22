@@ -153,7 +153,7 @@ export function PersonalEventDialog({ open, onClose, club, source = null, existi
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Date" name="date" error={err("date")} hint="Leave blank if you don't know yet.">
+              <Field label="Date" name="date" error={err("date")} hint="Leave blank if you don’t know yet">
                 <input id="pe-date" name="date" type="date" defaultValue={defaults.date} className="input" {...aria("date")} />
               </Field>
               <Field label="Starts" name="start_time" error={err("start_time")}>
@@ -214,11 +214,11 @@ export function PersonalEventDialog({ open, onClose, club, source = null, existi
             </Field>
 
             <p className="text-xs text-stone-500">
-              Saved only in this browser. It isn&apos;t sent to us or shared with the club.
+              Saved only in this browser. It isn&rsquo;t sent to us or shared with the club.
             </p>
             {saveFailed && (
               <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800 ring-1 ring-red-200 ring-inset" role="alert">
-                Your browser didn&apos;t let us save this. Private browsing can block saving; try a normal window.
+                Your browser didn&rsquo;t let us save this. Private browsing can block saving; try a normal window.
               </p>
             )}
           </div>

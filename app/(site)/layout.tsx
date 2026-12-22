@@ -9,7 +9,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:h-16">
-          <Link href="/" className="flex items-center gap-2.5 font-medium text-stone-900">
+          <Link href="/" className="flex items-center gap-3 font-medium text-stone-900">
             <LogoMark />
             <span>{SITE_NAME}</span>
           </Link>
@@ -21,10 +21,24 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-28 sm:pt-8 md:pb-16">{children}</main>
 
-      <footer className="hidden border-t border-stone-200 py-8 text-sm text-stone-500 md:block">
-        <div className="mx-auto max-w-5xl px-4">
-          Dates come from each club&apos;s public pages and are checked by a person before they show up here.
-          Always confirm on the club&apos;s own source link.
+      <footer className="hidden border-t border-stone-200 py-6.5 text-[11px] leading-4 text-stone-500 md:block">
+        <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4">
+          <p>
+            Dates come from each club&rsquo;s public pages and are checked by a person before they show up here. Always
+            confirm on the club&rsquo;s own source link.
+          </p>
+          <p>
+            Built by{" "}
+            <a
+              href="https://www.linkedin.com/in/dxing01/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-brand-700"
+            >
+              Daniel Xing
+            </a>{" "}
+            with the UBS Technology Committee
+          </p>
         </div>
       </footer>
 

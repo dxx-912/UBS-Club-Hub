@@ -26,12 +26,18 @@ export function ClubDirectory({ clubs }: { clubs: ClubWithDates[] }) {
     );
   }, [clubs, cats, query]);
 
+  // Grouped in CLUB_CATEGORIES order; clubs arrive sorted by name, so each group stays A to Z.
+  const groups = CLUB_CATEGORIES.map((category) => ({
+    category,
+    clubs: shown.filter((c) => c.category === category),
+  })).filter((g) => g.clubs.length > 0);
+
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-4">
         <label className="relative block">
           <span className="sr-only">Search clubs</span>
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-stone-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-stone-500" />
           <input
             type="search"
             value={query}
@@ -45,14 +51,25 @@ export function ClubDirectory({ clubs }: { clubs: ClubWithDates[] }) {
         )}
       </div>
 
-      <p className="text-sm text-stone-600">
-        {shown.length} {shown.length === 1 ? "club" : "clubs"}
+      <p className="max-w-2xl text-sm text-stone-600">
+        {shown.length} {shown.length === 1 ? "club" : "clubs"}. Coffee chats and interviews are by invitation. If you
+        get one, add it to your own calendar from the club&rsquo;s card.
       </p>
 
       {shown.length > 0 ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {shown.map((club) => (
-            <ClubCard key={club.id} club={club} />
+        <div className="flex flex-col gap-8">
+          {groups.map((group) => (
+            <section key={group.category} aria-label={CATEGORY_LABELS[group.category]} className="flex flex-col gap-3">
+              <h2 className="flex items-baseline gap-2 text-xl font-medium">
+                {CATEGORY_LABELS[group.category]}
+                <span className="text-sm font-normal text-stone-500 tabular-nums">{group.clubs.length}</span>
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {group.clubs.map((club) => (
+                  <ClubCard key={club.id} club={club} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       ) : (

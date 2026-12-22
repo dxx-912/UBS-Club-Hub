@@ -12,9 +12,9 @@ export default async function MyCalendarPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-1.5">
+      <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-medium sm:text-3xl">My Calendar</h1>
-        <p className="text-stone-600">Choose your clubs and see all their dates on one calendar.</p>
+        <p className="text-stone-600">Choose your clubs and see all their dates on one calendar</p>
       </header>
       <Suspense fallback={<CalendarSkeleton withPicker />}>
         <MyCalendarView clubs={clubOptions} events={events} />

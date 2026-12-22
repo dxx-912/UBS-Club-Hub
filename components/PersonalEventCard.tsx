@@ -13,7 +13,7 @@ import { DateTile } from "./DateTile";
 import { isWebLink } from "./EventCard";
 import { ClockIcon, LinkIcon, PinIcon } from "./icons";
 
-const ICON = { width: 16, height: 16, className: "shrink-0 text-stone-400" };
+const ICON = { width: 16, height: 16, className: "shrink-0 text-stone-500" };
 
 /** "Personal" tag, shared by the card and the month grid. */
 export function PersonalTag() {
@@ -95,7 +95,7 @@ export function PersonalEventCard({
           </div>
 
           {(event.logistics || event.notes) && (
-            <dl className="mt-1 flex flex-col gap-1.5 text-sm">
+            <dl className="mt-1 flex flex-col gap-2 text-sm">
               {event.logistics && (
                 <div>
                   <dt className="text-xs font-medium text-stone-500">Logistics</dt>
