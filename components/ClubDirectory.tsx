@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CATEGORY_LABELS, CLUB_CATEGORIES, type ClubCategory } from "@/lib/constants";
+import { compareClubs } from "@/lib/club-order";
 import type { ClubWithDates } from "@/lib/data";
 import { ClubCard } from "./ClubCard";
 import { FilterChips } from "./FilterChips";
@@ -26,10 +27,10 @@ export function ClubDirectory({ clubs }: { clubs: ClubWithDates[] }) {
     );
   }, [clubs, cats, query]);
 
-  // Grouped in CLUB_CATEGORIES order; clubs arrive sorted by name, so each group stays A to Z.
+  // Grouped in CLUB_CATEGORIES order, and in UBS's order (lib/club-order.ts) within each group.
   const groups = CLUB_CATEGORIES.map((category) => ({
     category,
-    clubs: shown.filter((c) => c.category === category),
+    clubs: shown.filter((c) => c.category === category).sort(compareClubs),
   })).filter((g) => g.clubs.length > 0);
 
   return (
