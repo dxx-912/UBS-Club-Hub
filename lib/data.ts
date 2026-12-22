@@ -110,7 +110,7 @@ export async function getHomeData(): Promise<HomeData> {
 export type ClubWithDates = Club & {
   /** Next three public dates. */
   nextEvents: PublicEvent[];
-  /** Upcoming invite-only rounds (coffee chats, interviews), shown marked "Invite only". */
+  /** Upcoming invite-only rounds (coffee chats, interviews, invite-only events), shown marked "Invite only". */
   inviteRounds: PublicEvent[];
 };
 

@@ -53,7 +53,7 @@ export function ClubDirectory({ clubs }: { clubs: ClubWithDates[] }) {
       </div>
 
       <p className="max-w-2xl text-sm text-stone-600">
-        {shown.length} {shown.length === 1 ? "club" : "clubs"}. Coffee chats and interviews are by invitation. If you
+        {shown.length} {shown.length === 1 ? "club" : "clubs"}. Coffee chats, interviews and some events are by invitation. If you
         get one, add it to your own calendar from the club&rsquo;s card.
       </p>
 

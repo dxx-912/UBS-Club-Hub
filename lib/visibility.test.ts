@@ -20,8 +20,8 @@ describe("visibility", () => {
     }
   });
 
-  it("treats coffee chats and interviews as invite only and hidden", () => {
-    expect([...INVITE_ONLY_TYPES].sort()).toEqual(["coffee_chat", "interview"]);
+  it("treats coffee chats, interviews and invite-only events as invite only and hidden", () => {
+    expect([...INVITE_ONLY_TYPES].sort()).toEqual(["coffee_chat", "interview", "invite_event"]);
     for (const t of INVITE_ONLY_TYPES) {
       expect(isPublicType(t)).toBe(false);
       expect(isInviteOnlyType(t)).toBe(true);
@@ -51,7 +51,7 @@ describe("visibility", () => {
       "deadline",
       "meet_the_club",
     ]);
-    expect(filterInviteOnly(events).map((e) => e.type)).toEqual(["coffee_chat", "interview"]);
+    expect(filterInviteOnly(events).map((e) => e.type)).toEqual(["coffee_chat", "interview", "invite_event"]);
     expect(filterPublic([])).toEqual([]);
   });
 

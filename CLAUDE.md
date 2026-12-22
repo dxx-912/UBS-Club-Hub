@@ -52,7 +52,7 @@ clubs
 - id, name, slug, category (consulting | finance | tech | business_fraternity | other), description, website_url, instagram_handle, linktree_url, application_form_url, application_questions (json, nullable), active (bool)
 
 events
-- id, club_id, type (info_session | coffee_chat | application_open | deadline | interview | other), title, starts_at, ends_at (nullable), location_or_link, application_link, source_url, found_at, last_checked_at, confidence (0 to 1), status (pending | approved | rejected)
+- id, club_id, type (info_session | coffee_chat | application_open | deadline | meet_the_club | interview | invite_event | other), title, starts_at, ends_at (nullable), location_or_link, application_link, source_url, found_at, last_checked_at, confidence (0 to 1), status (pending | approved | rejected)
 
 sources
 - id, club_id, url, kind (website | instagram | linktree | form), last_hash, last_fetched_at, consecutive_failures
@@ -109,7 +109,7 @@ Until UBS funds the Claude API, events come from a scheduled Claude task, not th
 
 Import file format (UTF-8 CSV with a header row):
 - club_slug: must match clubs.slug (required)
-- type: info_session | application_open | deadline | meet_the_club | coffee_chat | interview | other (required)
+- type: info_session | application_open | deadline | meet_the_club | coffee_chat | interview | invite_event | other (required)
 - title (required)
 - starts_at: "YYYY-MM-DD HH:MM" in Los Angeles time, or "YYYY-MM-DD" for all-day items such as deadlines (required)
 - ends_at: same format, optional
@@ -131,6 +131,7 @@ Public by default (shown on Home, All dates, My Calendar, club cards and the ICS
 Invite-only (stored and approved like any event, but never shown in default views):
 - coffee_chat
 - interview
+- invite_event (any other recruiting event that is by invitation only, such as a fraternity's Professional Night)
 
 Hidden by default: other (workshops, socials and anything else). Admins can change an event's type in the review queue.
 

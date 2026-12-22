@@ -17,6 +17,7 @@ Return every upcoming recruiting date for the named club. Recruiting dates are a
 - meet_the_club: open events to meet members, like "Meet BC" or "Women in BV" nights
 - coffee_chat: coffee chats, office hours with members
 - interview: interview days or windows
+- invite_event: any other recruiting event the page says is by invitation only, like a fraternity's "Professional Night"
 - other: other recruiting steps (case workshops for applicants, socials during recruitment)
 Skip regular member meetings, past recaps, sponsor or speaker events that aren't part of recruiting, and dates for other organizations.
 

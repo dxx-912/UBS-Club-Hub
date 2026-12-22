@@ -22,6 +22,7 @@ export const EVENT_TYPES = [
   "meet_the_club",
   "coffee_chat",
   "interview",
+  "invite_event",
   "other",
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
@@ -33,6 +34,7 @@ export const EVENT_TYPE_LABELS: Record<EventType, string> = {
   meet_the_club: "Meet the club",
   coffee_chat: "Coffee chat",
   interview: "Interview",
+  invite_event: "Invite-only event",
   other: "Other",
 };
 

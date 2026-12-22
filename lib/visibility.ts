@@ -21,7 +21,7 @@ export const PUBLIC_EVENT_TYPES = [
 ] as const satisfies readonly EventType[];
 export type PublicEventType = (typeof PUBLIC_EVENT_TYPES)[number];
 
-export const INVITE_ONLY_TYPES = ["coffee_chat", "interview"] as const satisfies readonly EventType[];
+export const INVITE_ONLY_TYPES = ["coffee_chat", "interview", "invite_event"] as const satisfies readonly EventType[];
 export type InviteOnlyType = (typeof INVITE_ONLY_TYPES)[number];
 
 export function isPublicType(type: string): type is PublicEventType {
@@ -42,7 +42,7 @@ export function filterPublic<T extends { type: string }>(events: readonly T[]): 
   return events.filter((e) => isPublicType(e.type));
 }
 
-/** Only invite-only rounds (coffee chats and interviews). */
+/** Only invite-only rounds (coffee chats, interviews and other invite-only events). */
 export function filterInviteOnly<T extends { type: string }>(events: readonly T[]): T[] {
   return events.filter((e) => isInviteOnlyType(e.type));
 }

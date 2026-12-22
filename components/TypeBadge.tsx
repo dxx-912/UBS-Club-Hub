@@ -9,6 +9,7 @@ export const TYPE_STYLES: Record<EventType, { dot: string; bar: string }> = {
   meet_the_club: { dot: "bg-type-meet", bar: "border-l-type-meet bg-type-meet/10 text-stone-800" },
   coffee_chat: { dot: "bg-type-coffee", bar: "border-l-type-coffee bg-type-coffee/10 text-stone-800" },
   interview: { dot: "bg-type-interview", bar: "border-l-type-interview bg-type-interview/10 text-stone-800" },
+  invite_event: { dot: "bg-type-invite", bar: "border-l-type-invite bg-type-invite/10 text-stone-800" },
   other: { dot: "bg-type-other", bar: "border-l-type-other bg-type-other/10 text-stone-800" },
 };
 

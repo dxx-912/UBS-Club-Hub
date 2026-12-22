@@ -14,9 +14,9 @@ writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/ad
 2. **Create a Supabase project** at supabase.com.
 3. **Run the migrations**: in the Supabase SQL editor, paste and run each file in `supabase/migrations/` in order
    (`0001_init.sql`, `0002_grants.sql`, `0003_pipeline.sql`, `0004_import.sql`, `0005_categories.sql`,
-   `0006_meet_the_club.sql`, then `0007_business_fraternity.sql`). Run `0007` before `npm run seed`:
+   `0006_meet_the_club.sql`, `0007_business_fraternity.sql`, then `0008_invite_event.sql`). Run `0007` before `npm run seed`:
    `data/clubs.csv` puts Delta Sigma Pi, Alpha Kappa Psi and Sigma Eta Pi in `business_fraternity`.
-   Without `0006` the site still runs, but saving or importing a `meet_the_club` event fails with "invalid input value for enum event_type".
+   Without `0006` or `0008` the site still runs, but saving or importing a `meet_the_club` or `invite_event` event fails with "invalid input value for enum event_type".
    The site expects every migration: without `0004_import.sql` event pages fail with
    "column events.all_day does not exist".
    (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
@@ -75,7 +75,7 @@ writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/ad
 - Public, shown on Home, All dates, My Calendar and club cards: `info_session` (Info session),
   `application_open` (Applications open), `deadline` (students see **Applications close**), `meet_the_club`
   (Meet the club: open events to meet members, like "Meet BC" or "Women in BV").
-- Invite only: `coffee_chat`, `interview`. Approved like any event, but only listed in the club card's
+- Invite only: `coffee_chat`, `interview`, `invite_event` (any other event that is by invitation, such as Professional Night). Approved like any event, but only listed in the club card's
   **Invite-only rounds** section, marked "Invite only", never on calendars.
 - Hidden: `other`.
 
@@ -109,7 +109,7 @@ deadline, one duplicate, one unknown slug and one bad type).
 | column | | |
 | --- | --- | --- |
 | `club_slug` | required | must match a club's slug |
-| `type` | required | `info_session`, `application_open`, `deadline`, `meet_the_club`, `coffee_chat`, `interview` or `other` |
+| `type` | required | `info_session`, `application_open`, `deadline`, `meet_the_club`, `coffee_chat`, `interview`, `invite_event` or `other` |
 | `title` | required | |
 | `starts_at` | required | `YYYY-MM-DD HH:MM` in Los Angeles time, or `YYYY-MM-DD` for all-day items like deadlines |
 | `ends_at` | optional | same format |

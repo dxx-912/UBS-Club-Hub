@@ -14,7 +14,7 @@ import { usePersonalEvents } from "./usePersonalEvents";
 type Editing = { source: PublicEvent | null; existing: PersonalEvent | null };
 
 /**
- * A club's invite-only rounds (coffee chats, interviews). A student who was
+ * A club's invite-only rounds (coffee chats, interviews, invite-only events). A student who was
  * invited adds one to My Calendar as a personal event, kept in this browser.
  */
 export function InviteRounds({
@@ -47,7 +47,7 @@ export function InviteRounds({
                     <TypeBadge type={e.type} />
                     <span className="sr-only">{formatShortDate(e.starts_at)}</span>
                     <span>{e.all_day ? "All day" : formatTime(e.starts_at)}</span>
-                    <span>Invite only</span>
+                    {e.type !== "invite_event" && <span>Invite only</span>}
                   </p>
                 </div>
                 {saved ? (
