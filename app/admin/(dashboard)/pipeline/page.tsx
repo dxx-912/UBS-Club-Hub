@@ -2,6 +2,7 @@ import Link from "next/link";
 import { RunNowButton } from "@/components/admin/RunNowButton";
 import { listProblemSources, listRuns } from "@/lib/admin-data";
 import { hasAnthropicKey, LIMITS } from "@/lib/pipeline/config";
+import { instagramConfig } from "@/lib/pipeline/instagram";
 import { pipelineProblems } from "@/lib/pipeline/run";
 import { formatTime, formatWeekdayDate } from "@/lib/time";
 import type { PipelineRun, SourceHealth } from "@/lib/types";
@@ -137,9 +138,16 @@ export default async function PipelinePage() {
   if (!process.env.CRON_SECRET) problems.push("CRON_SECRET is not set, so the daily run and Run now are turned off.");
   const running = runs.some((r) => r.status === "running");
 
-  const failing = sources.filter((s) => s.consecutive_failures >= LIMITS.failingThreshold);
+  // Unavailable Instagram accounts are warnings, not failures.
+  const failing = sources.filter(
+    (s) => s.consecutive_failures >= LIMITS.failingThreshold && s.last_status !== "unavailable",
+  );
   const blocked = sources.filter((s) => s.last_status === "blocked" && s.consecutive_failures < LIMITS.failingThreshold);
   const login = sources.filter((s) => s.last_status === "needs_login" && s.consecutive_failures < LIMITS.failingThreshold);
+  const unavailable = sources.filter(
+    (s) => s.last_status === "unavailable" && s.consecutive_failures < LIMITS.failingThreshold,
+  );
+  const instagram = instagramConfig();
 
   return (
     <div className="flex flex-col gap-6">
@@ -147,7 +155,7 @@ export default async function PipelinePage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Pipeline</h1>
           <p className="max-w-prose text-sm text-stone-600">
-            Every day the pipeline reads each club&apos;s website, Linktree and application form, then puts new dates in
+            Every day the pipeline reads each club&apos;s website, Linktree, application form and Instagram, then puts new dates in
             the review queue. Each source is read at most once a day.
           </p>
         </div>
@@ -189,6 +197,14 @@ export default async function PipelinePage() {
         </div>
       )}
 
+      {!importMode && (
+        <p className="text-sm text-stone-600">
+          {instagram.enabled
+            ? "Instagram is on: each club's recent public posts are read through Meta's Business Discovery API."
+            : instagram.reason}
+        </p>
+      )}
+
       <section className="flex flex-col gap-2">
         <div className="flex items-end justify-between gap-3">
           <h2 className="text-lg font-semibold">Recent runs</h2>
@@ -215,7 +231,7 @@ export default async function PipelinePage() {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-semibold">Sources that need a look</h2>
-        {failing.length + blocked.length + login.length === 0 ? (
+        {failing.length + blocked.length + login.length + unavailable.length === 0 ? (
           <p className="card p-6 text-sm text-stone-600">Every source is working.</p>
         ) : (
           <>
@@ -233,6 +249,11 @@ export default async function PipelinePage() {
               title="Form needs a sign-in"
               hint="Only signed-in users can open this form, so its questions and dates can't be read."
               sources={login}
+            />
+            <SourceList
+              title="Instagram account not available"
+              hint="Business Discovery only reads public Business or Creator accounts. Personal, private, renamed or missing accounts are skipped; add their dates by hand or fix the handle on the club's page."
+              sources={unavailable}
             />
           </>
         )}

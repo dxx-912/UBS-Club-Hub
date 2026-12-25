@@ -7,6 +7,7 @@ import { contactUrl, LIMITS, PIPELINE_KINDS } from "./config";
 import { BlockedByRobotsError, fetchImage, RobotsCache, type FetchContext, type ResponseCache } from "./fetch";
 import { applicationQuestionsSchema } from "./forms";
 import { saveExtracted, touchEventsFrom } from "./store";
+import { runInstagramPass } from "./instagram-sync";
 
 /**
  * The daily pipeline. One "run" is logged in pipeline_runs and may span
@@ -17,7 +18,7 @@ import { saveExtracted, touchEventsFrom } from "./store";
 
 export type Trigger = "cron" | "admin" | "cli";
 
-export type SourceResult = "extracted" | "unchanged" | "blocked" | "needs_login" | "failed";
+export type SourceResult = "extracted" | "unchanged" | "blocked" | "needs_login" | "unavailable" | "failed";
 
 export type SourceOutcome = {
   sourceId: string;
@@ -256,13 +257,14 @@ class RunTally {
   add(o: SourceOutcome) {
     const r = this.row;
     r.sources_checked += 1;
-    if (o.result === "unchanged" || o.result === "blocked" || o.result === "needs_login") r.sources_skipped += 1;
+    if (o.result === "unchanged" || o.result === "blocked" || o.result === "needs_login" || o.result === "unavailable") r.sources_skipped += 1;
     if (o.result === "failed") r.sources_failed += 1;
     r.events_found += o.eventsFound;
     r.events_new += o.eventsNew;
     r.input_tokens += o.usage.input;
     r.output_tokens += o.usage.output;
-    if ((o.error || o.result === "blocked") && r.errors.length < LIMITS.maxRunErrors) {
+    // Unavailable Instagram accounts are warnings on the source, listed on the Pipeline page.
+    if ((o.error || o.result === "blocked") && o.result !== "unavailable" && r.errors.length < LIMITS.maxRunErrors) {
       r.errors.push({ source_id: o.sourceId, url: o.url, message: o.error ?? o.result });
     }
     this.queue = this.queue.then(() => this.write({}));
@@ -359,6 +361,18 @@ export async function runHop(
       if (outOfTime()) break;
       const due = (await loadDueSources(db, { now: new Date(), limit: 10, sourceId: opts.sourceId })).filter((s) => !seen.has(s.id));
       if (due.length === 0) {
+        // Websites, Linktrees and forms are done: read Instagram through the
+        // Business Discovery API (skipped cleanly unless INSTAGRAM_ENABLED is "true").
+        const ig = await runInstagramPass(db, {
+          runId,
+          dry: false,
+          sourceId: opts.sourceId,
+          deadline,
+          seen,
+          onOutcome: opts.onOutcome,
+          record: (o) => tally.add(o),
+        });
+        if (ig.more) break;
         await tally.flushed();
         await tally.write({ status: "done", finished_at: new Date().toISOString() });
         return { status: "done", runId };

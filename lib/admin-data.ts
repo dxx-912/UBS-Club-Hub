@@ -107,7 +107,7 @@ export async function listProblemSources(): Promise<SourceHealth[]> {
   const { data, error } = await createServiceClient()
     .from("sources")
     .select("id,url,kind,last_fetched_at,last_status,last_error,consecutive_failures,club:clubs(id,name,slug,category)")
-    .or(`consecutive_failures.gte.${LIMITS.failingThreshold},last_status.eq.blocked,last_status.eq.needs_login`)
+    .or(`consecutive_failures.gte.${LIMITS.failingThreshold},last_status.eq.blocked,last_status.eq.needs_login,last_status.eq.unavailable`)
     .order("consecutive_failures", { ascending: false })
     .limit(200);
   if (error) throw dbError("Could not load sources", error);
