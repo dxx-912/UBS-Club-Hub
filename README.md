@@ -2,7 +2,7 @@
 
 Recruiting events and deadlines for UCLA business clubs, in one calendar. See `CLAUDE.md` for the product rules.
 
-**Status: Phase 2** (website and Google Forms pipeline feeding the admin review queue). Instagram comes in Phase 3.
+**Status: Phase 2 + Instagram** (website, Google Forms and Instagram pipeline feeding the admin review queue). The ICS feed and Report an Error (rest of Phase 3) aren't built yet.
 
 **Current data mode: CSV import.** Until there's a Claude API key, events come from a scheduled task that
 writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/admin/import` (see
@@ -182,6 +182,43 @@ production deployment.
 expected events are in `lib/extraction/fixtures/`. `npm test` checks parsing and validation offline, and
 `npm run extraction:eval` checks the live prompt against the expected events.
 
-**Things the pipeline won't do:** scrape Instagram (Phase 3, Business Discovery API only), use a
+**Things the pipeline won't do:** scrape Instagram (Instagram is read only through the Business Discovery API), use a
 headless browser, fetch a page robots.txt disallows, submit forms, or store photos or personal contact
 details. Emails and phone numbers are removed from saved quotes and form help text.
+
+## Instagram (Phase 3)
+
+When `INSTAGRAM_ENABLED=true`, the daily pipeline also reads each active club's recent public Instagram
+posts (last 30 days, up to 12) through Meta's official **Business Discovery API**. It never scrapes
+instagram.com and never opens Instagram in a browser.
+
+**Setup:** in Vercel (and `.env.local`), set:
+
+- `INSTAGRAM_ENABLED=true`
+- `IG_USER_ID`: the Instagram professional (Business or Creator) account ID that makes the calls
+- `IG_ACCESS_TOKEN`: a long-lived Facebook user token for that account (valid 60 days, so refresh it
+  before it expires)
+
+If `INSTAGRAM_ENABLED` isn't `true`, or either key is missing, Instagram is skipped with a note and the
+website pipeline runs as before. The admin Pipeline page shows which.
+
+**How it works:**
+
+- Each active club with an `instagram_handle` gets a source of kind `instagram` (created automatically on
+  the first run, and updated if the handle changes). Its URL is the club's profile link, kept for tracking
+  only and never fetched. Like every source, it's checked at most once a day (Los Angeles time).
+- Handles are normalized first: `@club`, `club` and `https://www.instagram.com/club/` all work.
+- Each post becomes one page for Claude (caption plus up to 3 flyer images from the API), so every event's
+  source link is that post's permalink. Unchanged posts skip Claude. New events go in as **pending** and
+  are deduped like website events (same club, type and LA day).
+- Business Discovery only returns public Business or Creator accounts. A personal, private, renamed or
+  missing account comes back as a Graph API error (for example code 110, subcode 2207013). That club is
+  marked **unavailable** with a warning, counted as skipped, and the sync moves on to the next club. These
+  show under "Instagram account not available" on the Pipeline page.
+- If the token is expired or lacks permission, Instagram stops for that run with the error on the run,
+  the clubs aren't marked checked, and the website results are kept.
+- `npm run pipeline:dry` includes Instagram when it's enabled and saves nothing.
+
+While there's no Claude API key (CSV import mode) the whole pipeline, Instagram included, stays off.
+`scripts/instagram-fetch.mjs` is a separate helper for the scheduled CSV task: it saves posts and flyer
+images to `imports/instagram/` for that task to read.

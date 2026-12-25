@@ -26,6 +26,8 @@ import {
   type SourceOutcome,
 } from "../lib/pipeline/run";
 import { hasAnthropicKey, NO_API_KEY_MESSAGE } from "../lib/pipeline/config";
+import { instagramConfig } from "../lib/pipeline/instagram";
+import { loadDueInstagram, processInstagramSource } from "../lib/pipeline/instagram-sync";
 import { formatWhen, laDateKey, startOfLaDay } from "../lib/time";
 
 if (!hasAnthropicKey()) {
@@ -78,6 +80,7 @@ const RESULT_LABELS: Record<SourceOutcome["result"], string> = {
   unchanged: "unchanged, skipped",
   blocked: "blocked by robots.txt",
   needs_login: "form needs sign-in",
+  unavailable: "Instagram account not available (personal, private or missing)",
   failed: "FAILED",
 };
 
@@ -112,15 +115,43 @@ async function main() {
     const jobs = sourceId
       ? [(await loadSource(db, sourceId))!.job]
       : await loadDueSources(db, { now: new Date(), limit: 1000 });
-    console.log(`Dry run: ${jobs.length} source${jobs.length === 1 ? "" : "s"}. Nothing will be saved.`);
+    // A single source that is an Instagram source is handled below, never fetched as a web page.
+    const single = sourceId ? (await loadSource(db, sourceId))!.job : null;
+    const webJobs = single?.kind === "instagram" ? [] : jobs;
+    const igConfig = instagramConfig();
+    const igJobs =
+      igConfig.enabled && (!single || single.kind === "instagram")
+        ? await loadDueInstagram(db, { now: new Date(), limit: 1000, sourceId, dry: true })
+        : [];
+    if (!igConfig.enabled && !sourceId) console.log(igConfig.reason);
+    if (igConfig.enabled && single?.kind === "instagram" && igJobs.length === 0) {
+      console.log("This Instagram source's club is inactive or has no usable Instagram handle.");
+    }
+    console.log(
+      `Dry run: ${webJobs.length} source${webJobs.length === 1 ? "" : "s"}` +
+        (igJobs.length ? ` and ${igJobs.length} Instagram account${igJobs.length === 1 ? "" : "s"}` : "") +
+        ". Nothing will be saved.",
+    );
     const fetch = { robots: new RobotsCache(), cache: new DiskCache() };
     let input = 0;
     let output = 0;
-    for (const job of jobs) {
+    for (const job of webJobs) {
       const o = await processSource(job, { db: null, dry: true, runId: null, fetch, now: new Date() });
       input += o.usage.input;
       output += o.usage.output;
       printOutcome(o);
+    }
+    if (igConfig.enabled) {
+      for (const job of igJobs) {
+        const o = await processInstagramSource(job, { db: null, dry: true, runId: null, config: igConfig, now: new Date() });
+        input += o.usage.input;
+        output += o.usage.output;
+        printOutcome(o);
+        if (o.stopInstagram) {
+          console.log(`\nInstagram stopped: ${o.error}`);
+          break;
+        }
+      }
     }
     console.log(`\nTokens used: ${input} in / ${output} out.`);
     return;
