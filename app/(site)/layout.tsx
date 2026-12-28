@@ -22,23 +22,32 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-28 sm:pt-8 md:pb-16">{children}</main>
 
       <footer className="hidden border-t border-stone-200 py-6.5 text-[11px] leading-4 text-stone-500 md:block">
-        <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4">
-          <p>
-            Dates come from each club&rsquo;s public pages and are checked by a person before they show up here. Always
-            confirm on the club&rsquo;s own source link.
-          </p>
-          <p>
-            Built by{" "}
-            <a
-              href="https://www.linkedin.com/in/dxing01/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 transition-colors hover:text-brand-700"
-            >
-              Daniel Xing
-            </a>{" "}
-            with the UBS Technology Committee
-          </p>
+        <div className="mx-auto flex max-w-5xl items-end justify-between gap-6 px-4">
+          <div className="flex flex-col gap-1">
+            <p>
+              Dates come from each club&rsquo;s public pages and are checked by a person before they show up here. Always
+              confirm on the club&rsquo;s own source link.
+            </p>
+            <p>
+              Built by{" "}
+              <a
+                href="https://www.linkedin.com/in/dxing01/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition-colors hover:text-brand-700"
+              >
+                Daniel Xing
+              </a>{" "}
+              with the UBS Technology Committee
+            </p>
+          </div>
+          <Link
+            href="/admin"
+            prefetch={false}
+            className="shrink-0 rounded-md border border-stone-300 px-2.5 py-1 font-medium transition-colors hover:border-brand-700 hover:text-brand-700"
+          >
+            Admin
+          </Link>
         </div>
       </footer>
 
