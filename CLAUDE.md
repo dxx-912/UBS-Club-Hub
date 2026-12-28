@@ -168,3 +168,9 @@ Stop after each phase so it can be tested.
 ## Env vars
 
 NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, ADMIN_PASSWORD, CRON_SECRET, INSTAGRAM_ENABLED, IG_USER_ID, IG_ACCESS_TOKEN, RESEND_API_KEY
+
+## Automatic import (scheduled task)
+- scripts/import-events.ts imports an events CSV into Supabase with the same rules as the admin Import page (lib/import/csv.ts, lib/dedupe.ts): new rows go in as pending, a match on club + type + LA day only refreshes last_checked_at, invalid rows are skipped. It never approves anything.
+- The scheduled task runs the bundled copy, scripts/dist/import-events.mjs, because its sandbox can't run the Mac build of tsx. After changing the script or lib/import, rebuild it with `npm run build:import` (needs esbuild) and commit the bundle.
+- `--sql` writes the same import as one SQL statement (imports/events-YYYY-MM-DD.sql) for running through the Supabase connector when the database host isn't reachable.
+- scripts/instagram-fetch.mjs reads club posts only through Meta's Business Discovery API (needs IG_USER_ID and IG_ACCESS_TOKEN in .env.local); it skips cleanly without them.

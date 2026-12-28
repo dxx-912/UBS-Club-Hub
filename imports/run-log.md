@@ -26,3 +26,18 @@
 - Clubs with events: Bruin Consulting, Bruins in Finance and Banking, Bruin Microfinance, GRC, Net Impact, Scholars of Finance, VITA, Bruin Hedge Fund, Bruin Reserve Bank, The Bruin Group, Clean Consulting.
 - Left out: Bruin Value Investing (Nov 3) and Bruin Crypto (Oct 22) events, whose weekdays match 2025; VITA's Winter 2026 dates (before August 2026).
 - Same broken sites as the earlier run: bruinam.com, bruinwib.com, uconsulting.club, bruinstrategy.org. productspaceucla.org returned no readable content.
+
+## 2026-12-24 (scheduled task)
+
+- Clubs checked: 38 (active with a website; none have a Linktree set). Skipped 1 with no website or Linktree: bruin-women-in-business.
+- Events found: 6 total
+  - delta-sigma-pi: 5 (Winter 2027 rush, Jan 11-15, 2027: Meet the Chapter, Social Night, Professional Night, Aftermath, Bid Interviews; weekdays match 2027)
+  - clean-consulting: 1 (winter application deadline Jan 16, year not stated, assumed 2027, confidence 0.5; same as the 12-19 run)
+  - All other clubs: 0. Most sites show only Fall 2026 timelines (past) or say Winter 2027 dates are TBD / coming soon (bruin-consulting, bruin-ventures, international-business-for-bruins, 180-degrees-consulting-ucla, providence-consulting, global-research-and-consulting, bruin-hedge-fund winter info session TBA, bruin-crypto-investment).
+- Not added: UConsulting's undated January schedule (weekdays match January 2026); The Bruin Group's URM coffee chat "1/8" registration deadline (no year, sits in the past Fall 2026 block); Ascend at UCLA pages (2022/2023 content); AKPsi "Wednesday April 1st" deadline (matches 2026).
+- Failed or unusable pages:
+  - https://bruinstrategy.org and https://www.bruinstrategy.org failed to load (client error)
+  - https://www.bruinstudiostrategies.com and https://productspaceucla.org need JavaScript; read with Firecrawl instead (only past Fall 2026 dates)
+  - https://www.uclaiig.com/join-us: Winter 2025 timeline is an image, not readable
+- Output: imports/events-2026-12-24.csv
+- Import: direct import failed (Supabase not reachable: "fetch failed"); ran imports/events-2026-12-24.sql through the Supabase connector: added 1 pending, 5 already there, 0 invalid.

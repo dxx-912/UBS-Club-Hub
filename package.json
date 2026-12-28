@@ -12,7 +12,10 @@
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "pipeline": "tsx --env-file-if-exists=.env.local scripts/pipeline.ts",
     "pipeline:dry": "tsx --env-file-if-exists=.env.local scripts/pipeline.ts --dry",
-    "extraction:eval": "tsx --env-file-if-exists=.env.local scripts/extraction-eval.ts"
+    "extraction:eval": "tsx --env-file-if-exists=.env.local scripts/extraction-eval.ts",
+    "import:events": "node --env-file=.env.local scripts/dist/import-events.mjs",
+    "instagram:fetch": "node scripts/instagram-fetch.mjs",
+    "build:import": "esbuild scripts/import-events.ts --bundle --platform=node --format=esm --target=node20 --outfile=scripts/dist/import-events.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
