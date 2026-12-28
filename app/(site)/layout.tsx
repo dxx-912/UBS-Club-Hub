@@ -38,6 +38,15 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               >
                 Daniel Xing
               </a>{" "}
+              and{" "}
+              <a
+                href="https://www.linkedin.com/in/dkshjain/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition-colors hover:text-brand-700"
+              >
+                Daksh Jain
+              </a>{" "}
               with the UBS Technology Committee
             </p>
           </div>
