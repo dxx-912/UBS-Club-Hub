@@ -1,55 +1,51 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import {
+  ADMIN_COOKIE,
+  ADMIN_SESSION_SECONDS,
+  createSessionToken,
+  isAdminLoginConfigured,
+  isCorrectPassword,
+} from "@/lib/admin-session";
 import { requireAdmin } from "@/lib/auth";
 import { EVENT_STATUSES } from "@/lib/constants";
 import { findDuplicate } from "@/lib/dedupe";
-import { isAllowedAdmin, isSupabaseConfigured } from "@/lib/env";
 import { formValues, type FormState } from "@/lib/form-state";
 import { clubInputSchema, eventInputSchema, fieldErrors, slugify } from "@/lib/schemas";
 import { hasAnthropicKey, NO_API_KEY_MESSAGE } from "@/lib/pipeline/config";
 import { createServiceClient } from "@/lib/supabase/admin";
-import { createSessionClient } from "@/lib/supabase/server";
 import { sourcesForClub } from "@/lib/sources";
 
 // Auth --------------------------------------------------------------------
 
-export async function sendMagicLink(_prev: FormState, formData: FormData): Promise<FormState> {
-  const values = formValues(formData);
-  const parsed = z.email().safeParse((values.email ?? "").trim().toLowerCase());
-  if (!parsed.success) return { values, errors: { email: "Enter a valid email address" } };
-  const email = parsed.data;
+/** Slows down password guessing. */
+const WRONG_PASSWORD_DELAY_MS = 1000;
 
-  if (!isSupabaseConfigured()) {
-    return { values, message: "The database isn't connected yet. Add the Supabase keys to .env.local." };
+export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!isAdminLoginConfigured()) {
+    return { message: "Admin sign-in isn't set up yet. Add ADMIN_PASSWORD and the Supabase keys." };
   }
-  if (!isAllowedAdmin(email)) {
-    return {
-      values,
-      message: "That email isn't on the admin list. Ask the UBS Technology Committee if you need access.",
-    };
+  const password = formData.get("password");
+  if (typeof password !== "string" || !isCorrectPassword(password)) {
+    await new Promise((resolve) => setTimeout(resolve, WRONG_PASSWORD_DELAY_MS));
+    return { message: "That password isn't right. Try again." };
   }
-
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
-  const origin = h.get("origin") ?? `${proto}://${host}`;
-
-  const supabase = await createSessionClient();
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${origin}/auth/callback`, shouldCreateUser: true },
+  (await cookies()).set(ADMIN_COOKIE, createSessionToken(), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: ADMIN_SESSION_SECONDS,
   });
-  if (error) return { values, message: `We couldn't send the link: ${error.message}` };
-  return { ok: true, message: `Check ${email} for a sign-in link. It works once and expires soon.` };
+  redirect("/admin");
 }
 
 export async function signOut() {
-  const supabase = await createSessionClient();
-  await supabase.auth.signOut();
+  (await cookies()).delete(ADMIN_COOKIE);
   redirect("/admin/login");
 }
 

@@ -4,15 +4,8 @@ import { Suspense } from "react";
 import { signOut } from "@/app/admin/actions";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { LogoMark } from "@/components/icons";
-import { getAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
-
-async function SignedInAs() {
-  const admin = await getAdmin();
-  if (!admin) return null;
-  return <span className="hidden truncate text-sm text-stone-500 sm:inline">{admin.email}</span>;
-}
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -25,9 +18,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Admin
             </Link>
             <div className="flex min-w-0 items-center gap-2">
-              <Suspense fallback={null}>
-                <SignedInAs />
-              </Suspense>
               <Link href="/" className="btn-ghost h-9 px-3">
                 View site
               </Link>

@@ -35,12 +35,12 @@ Out of scope (do not build):
 ## Users
 
 - Student: browses clubs, picks clubs, sees their dates on a calendar, adds dates to their own calendar. No login.
-- Admin: UBS Technology Committee member. Reviews the queue, edits events, maintains the club list. Login limited to an email allowlist.
+- Admin: UBS Technology Committee member. Reviews the queue, edits events, maintains the club list. Login with one shared password (ADMIN_PASSWORD).
 
 ## Stack
 
 - Next.js (App Router, TypeScript), Tailwind
-- Supabase: Postgres, auth for admins, row level security
+- Supabase: Postgres, row level security
 - Vercel hosting, Vercel Cron for the daily job
 - Claude API with vision for extraction (text plus flyer images)
 - Resend for the weekly digest (later phase)
@@ -82,7 +82,7 @@ Student site
 - P2 Sync selected clubs across devices (needs student login)
 
 Admin
-- P0 Email allowlist login
+- P0 Shared password login
 - P0 Review queue: approve, edit, reject pending events
 - P0 Manual add and edit for events and clubs
 - P1 Source health view and alert after repeated failures
@@ -167,4 +167,4 @@ Stop after each phase so it can be tested.
 
 ## Env vars
 
-NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, ADMIN_EMAILS, CRON_SECRET, INSTAGRAM_ENABLED, IG_USER_ID, IG_ACCESS_TOKEN, RESEND_API_KEY
+NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, ADMIN_PASSWORD, CRON_SECRET, INSTAGRAM_ENABLED, IG_USER_ID, IG_ACCESS_TOKEN, RESEND_API_KEY

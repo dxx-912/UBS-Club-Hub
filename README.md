@@ -22,15 +22,12 @@ writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/ad
    (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
 4. **Env vars**: `cp .env.example .env.local`, then fill in the values from Project Settings → API:
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and
-   `ADMIN_EMAILS` (comma-separated). For the pipeline also set `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`,
+   `ADMIN_PASSWORD` (the shared admin password). For the pipeline also set `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`,
    `CRON_SECRET` and `PIPELINE_CONTACT_URL` (see "Pipeline" below). Leave `ANTHROPIC_API_KEY` empty to
    run in CSV import mode.
-5. **Auth redirect**: in Supabase → Authentication → URL Configuration, set Site URL to
-   `http://localhost:3000` and add `http://localhost:3000/auth/callback` to Redirect URLs.
-   (Add your Vercel URL the same way when you deploy.)
-6. **Seed**: `npm run seed` loads `data/clubs.csv`. To also get placeholder events (some approved,
+5. **Seed**: `npm run seed` loads `data/clubs.csv`. To also get placeholder events (some approved,
    two pending for the review queue): `npm run seed -- --sample-events`.
-7. **Run**: `npm run dev` and open http://localhost:3000. Admin is at `/admin`.
+6. **Run**: `npm run dev` and open http://localhost:3000. Admin is at `/admin`.
 
 ## Scripts
 
@@ -52,7 +49,7 @@ writes `imports/events-YYYY-MM-DD.csv` twice a week. An admin uploads it on `/ad
 
 - `app/(site)/`: student pages: Home (`/`), My Calendar, All dates (`/calendar`), Clubs
 - `app/admin/`: login, review queue (`/admin`), events, clubs, import (`/admin/import`). Every admin page and server action
-  checks the email allowlist again; `proxy.ts` also redirects anyone not allowed.
+  checks the admin session cookie again (`lib/admin-session.ts`); `proxy.ts` also redirects anyone not signed in.
 - `lib/data.ts`: public reads with the anon key (row level security only shows active clubs and
   approved events), cached for about a minute and refreshed right away when an admin saves.
 - `lib/admin-data.ts`, `app/admin/actions.ts`: admin reads and writes with the service role key,

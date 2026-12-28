@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { LogoMark } from "@/components/icons";
 import { LoginForm } from "@/components/admin/LoginForm";
 
@@ -17,9 +16,7 @@ export default function AdminLoginPage() {
             <p className="text-sm text-stone-500">For the UBS Technology Committee</p>
           </div>
         </div>
-        <Suspense fallback={<div className="h-32" />}>
-          <LoginForm />
-        </Suspense>
+        <LoginForm />
         <Link href="/" className="link mt-5 inline-block text-sm">
           Back to the site
         </Link>
