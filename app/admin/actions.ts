@@ -122,6 +122,20 @@ export async function saveEvent(_prev: FormState, formData: FormData): Promise<F
   redirect(safeReturnTo(values.return_to, "/admin/events"));
 }
 
+/** Permanently deletes an event in any status. Already gone counts as done. */
+export async function deleteEvent(_prev: FormState, formData: FormData): Promise<FormState> {
+  await requireAdmin();
+  const values = formValues(formData);
+  const id = idSchema.safeParse(values.id);
+  if (!id.success) return { message: "This event no longer exists." };
+
+  const { error } = await createServiceClient().from("events").delete().eq("id", id.data);
+  if (error) return { message: `Could not delete: ${error.message}` };
+
+  updateTag("events");
+  redirect(safeReturnTo(values.return_to, "/admin/events"));
+}
+
 // Clubs -------------------------------------------------------------------
 
 export async function saveClub(_prev: FormState, formData: FormData): Promise<FormState> {

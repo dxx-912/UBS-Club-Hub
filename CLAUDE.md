@@ -84,7 +84,7 @@ Student site
 Admin
 - P0 Shared password login
 - P0 Review queue: approve, edit, reject pending events
-- P0 Manual add and edit for events and clubs
+- P0 Manual add and edit for events and clubs; delete events in any status
 - P1 Source health view and alert after repeated failures
 - P1 Auto publish above a confidence threshold (off by default)
 

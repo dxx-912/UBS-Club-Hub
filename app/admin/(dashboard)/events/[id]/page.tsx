@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { DeleteEventForm } from "@/components/admin/DeleteEventForm";
 import { EventForm } from "@/components/admin/EventForm";
 import { StatusBadge } from "@/components/admin/ui";
 import { getEvent, listAllClubs } from "@/lib/admin-data";
@@ -53,6 +54,7 @@ export default async function EditEventPage({ params, searchParams }: PageProps<
           status: event.status,
         }}
       />
+      <DeleteEventForm id={event.id} title={event.title} returnTo={returnTo} />
     </div>
   );
 }
