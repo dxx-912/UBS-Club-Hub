@@ -41,3 +41,18 @@
   - https://www.uclaiig.com/join-us: Winter 2025 timeline is an image, not readable
 - Output: imports/events-2026-12-24.csv
 - Import: direct import failed (Supabase not reachable: "fetch failed"); ran imports/events-2026-12-24.sql through the Supabase connector: added 1 pending, 5 already there, 0 invalid.
+
+## 2026-12-28 (scheduled task)
+
+- Clubs checked: 38 (active with a website; none have a Linktree set). Skipped 1 with no website or Linktree: bruin-women-in-business.
+- Events found: 6 total (same as the 12-24 run; nothing new)
+  - delta-sigma-pi: 5 (Winter 2027 rush, Jan 11-15, 2027; weekdays match 2027)
+  - clean-consulting: 1 (winter application deadline Jan 16, year not stated, assumed 2027, confidence 0.5)
+  - All other clubs: 0. Sites show only past Fall 2026 timelines or say Winter 2027 dates are TBD / coming soon (bruin-consulting "check back in January", bruin-ventures, international-business-for-bruins, 180-degrees-consulting-ucla, providence-consulting, global-research-and-consulting, bruin-crypto-investment, bruin-hedge-fund winter info session TBA, vita reopens late January 2027).
+- Not added: UConsulting's older undated January block; The Bruin Group's URM coffee chat "1/8" registration deadline (in the past Fall 2026 block); Bruin Crypto "Wed, Oct 22" and "Fri, Oct 10" (2025 weekdays); AKPsi "Wednesday April 1st" (2026); Ascend at UCLA (2022 content).
+- Failed or unusable pages:
+  - https://bruinstrategy.org and https://www.bruinstrategy.org failed to load (client error)
+  - https://www.bruinstudiostrategies.com and https://productspaceucla.org need JavaScript; read with Firecrawl (no dates)
+  - https://www.uclaiig.com/join-us: timeline is an image (Winter 2025), not readable
+- Output: imports/events-2026-12-28.csv
+- Import: direct import failed (Supabase not reachable: "fetch failed"); ran imports/events-2026-12-28.sql through the Supabase connector: added 0 pending, 6 already there, 0 invalid.
